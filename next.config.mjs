@@ -6,6 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.PDFWOX_STANDALONE === "1" ? { output: "standalone" } : {}),
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   devIndicators: false,
   experimental: {
